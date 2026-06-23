@@ -27,6 +27,9 @@ async function restoreCache() {
       core.debug(`archivePath: ${archivePath}`);
 
       const obj = await findObject(mc, bucket, key, compressionMethod);
+      if (!obj.name) {
+        throw new Error("Cache object has no name");
+      }
       core.info(`found cache object ${obj.name}`);
       core.info(
         `Downloading cache from s3 to ${archivePath}. bucket: ${bucket}, object: ${obj.name}`,
