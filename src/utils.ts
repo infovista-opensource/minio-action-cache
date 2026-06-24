@@ -82,13 +82,15 @@ export async function findObject(
   core.debug(`fn ${cacheFileName}`);
   core.debug(`Objects, ${JSON.stringify(objects, null, "  ")}`);
   objects = objects.filter((o) => {
+    if (!o.name) return false;
     const isIncludes = o.name.includes(key);
     core.debug(`objects.filter ${o.name} includes ${key} ? = ${isIncludes}`);
     return isIncludes;
   });
   core.info(`Found ${JSON.stringify(objects, null, 2)}`);
   const sorted = objects.sort(
-    (a, b) => b.lastModified.getTime() - a.lastModified.getTime(),
+    (a, b) =>
+      (b.lastModified?.getTime() || 0) - (a.lastModified?.getTime() || 0),
   );
   if (sorted.length > 0) {
     core.info(`Using latest ${JSON.stringify(sorted[0])}`);
